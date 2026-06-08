@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://bqoqu83xneilb"]
+
+[ext_resource type="Script" uid="uid://b14dmfsn4r177" path="res://victory_screen.gd" id="1_qyds8"]
+[ext_resource type="FontFile" uid="uid://cnke87aey5ahv" path="res://room-rescue-assets/art/Qilka-Bold copy.otf" id="1_rbj82"]
+
+[node name="VictoryScreen" type="Control" unique_id=1735593975]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qyds8")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1401363815]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.54901963)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=929518017]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1068774872]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=1977565793]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=2067211100]
+layout_mode = 2
+
+[node name="WinLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=758870617]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_rbj82")
+theme_override_font_sizes/font_size = 38
+text = "⭐ ⭐ ⭐ INSPECTION PASSED!"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=819245954]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_rbj82")
+text = "Final Score: 0"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1376751048]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1539105229]
+layout_mode = 2
+alignment = 1
+
+[node name="ReplayButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1112910247]
+layout_mode = 2
+text = "Play Again"
+
+[connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/ReplayButton" to="." method="_on_replay_button_pressed"]

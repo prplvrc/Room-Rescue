@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dh8vgt8dylgtv"]
+
+[ext_resource type="PackedScene" uid="uid://h8d0yjdoq7dk" path="res://pickable_item.tscn" id="1_i514n"]
+[ext_resource type="Texture2D" uid="uid://bx1sucblijv57" path="res://room-rescue-assets/art/pickable_item3.png" id="2_ycrcj"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i514n"]
+radius = 52.28412
+height = 116.11951
+
+[node name="Pizza" unique_id=296217648 instance=ExtResource("1_i514n")]
+position = Vector2(251, 135)
+scale = Vector2(0.5, 0.5)
+item_type = "pizza"
+
+[node name="Sprite2D" parent="." index="0" unique_id=1205747531]
+position = Vector2(0, -1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_ycrcj")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=225361356]
+rotation = -2.37742
+shape = SubResource("CapsuleShape2D_i514n")

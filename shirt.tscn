@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://s5pfhc88r5u3"]
+
+[ext_resource type="PackedScene" uid="uid://h8d0yjdoq7dk" path="res://pickable_item.tscn" id="1_7873m"]
+[ext_resource type="Texture2D" uid="uid://bmrnsq8k8g0od" path="res://room-rescue-assets/art/pickable_item1.png" id="2_eyryg"]
+
+[node name="Shirt" unique_id=296217648 instance=ExtResource("1_7873m")]
+position = Vector2(305, 155)
+scale = Vector2(0.2, 0.2)
+item_type = "shirt"
+
+[node name="Sprite2D" parent="." index="0" unique_id=1205747531]
+position = Vector2(1, -1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_eyryg")

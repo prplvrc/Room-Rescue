@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://4cdv4h7mwt48"]
+
+[ext_resource type="Texture2D" uid="uid://dhsxukufv6spn" path="res://room-rescue-assets/art/Idle Back.png" id="1_1jxqw"]
+[ext_resource type="Script" uid="uid://iqwit3yii2ui" path="res://player.gd" id="1_dw050"]
+[ext_resource type="Texture2D" uid="uid://bui4ywhpcsufy" path="res://room-rescue-assets/art/Idle Front.png" id="2_dw050"]
+[ext_resource type="AudioStream" uid="uid://btu7pn01a8vhb" path="res://room-rescue-assets/art/itempickup.mp3" id="2_n7ghd"]
+[ext_resource type="Texture2D" uid="uid://2d0w8e7sbgla" path="res://room-rescue-assets/art/Idle Left.png" id="3_b26j0"]
+[ext_resource type="AudioStream" uid="uid://bsnc4jbis4mdq" path="res://room-rescue-assets/art/drop.mp3" id="3_nvl01"]
+[ext_resource type="AudioStream" uid="uid://jnjeopig4d6j" path="res://room-rescue-assets/art/correct.mp3" id="4_ivps1"]
+[ext_resource type="Texture2D" uid="uid://c32fwhpfdrd5x" path="res://room-rescue-assets/art/Idle Right.png" id="4_n7ghd"]
+[ext_resource type="Texture2D" uid="uid://blbkn3rcjkrkj" path="res://room-rescue-assets/art/Walk 1.png" id="5_nvl01"]
+[ext_resource type="AudioStream" uid="uid://r1d5xqpwq57b" path="res://room-rescue-assets/art/wrong.mp3" id="5_urp6f"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bwjto"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_1jxqw")
+}],
+"loop": true,
+"name": &"idle_back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_dw050")
+}],
+"loop": true,
+"name": &"idle_front",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_b26j0")
+}],
+"loop": true,
+"name": &"idle_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_n7ghd")
+}],
+"loop": true,
+"name": &"idle_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_n7ghd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_nvl01")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1jxqw"]
+radius = 37.0
+height = 134.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2hs0m"]
+radius = 40.0
+height = 142.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1585918724]
+position = Vector2(448, 153)
+collision_layer = 7
+collision_mask = 7
+script = ExtResource("1_dw050")
+itempickup = ExtResource("2_n7ghd")
+drop = ExtResource("3_nvl01")
+correct = ExtResource("4_ivps1")
+wrong = ExtResource("5_urp6f")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=351113607]
+position = Vector2(1, 1)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_bwjto")
+animation = &"idle_back"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=935150448]
+position = Vector2(-1, -1)
+shape = SubResource("CapsuleShape2D_1jxqw")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=318491170]
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1455917152]
+visible = false
+position = Vector2(-1, 0)
+shape = SubResource("CapsuleShape2D_2hs0m")
+
+[node name="HoldPosition" type="Marker2D" parent="." unique_id=520444890]
+
+[node name="InteractionSound" type="AudioStreamPlayer2D" parent="." unique_id=1766118180]
+
+[connection signal="area_entered" from="InteractionArea" to="." method="_on_interaction_area_entered"]
+[connection signal="area_exited" from="InteractionArea" to="." method="_on_interaction_area_exited"]

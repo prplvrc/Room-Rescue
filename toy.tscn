@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cgr73knl05x6e"]
+
+[ext_resource type="PackedScene" uid="uid://h8d0yjdoq7dk" path="res://pickable_item.tscn" id="1_4kfnp"]
+[ext_resource type="Texture2D" uid="uid://qvm7ifn81bwp" path="res://room-rescue-assets/art/pickable_item4.png" id="2_032ar"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4kfnp"]
+radius = 30.719238
+height = 72.769135
+
+[node name="Toy" unique_id=296217648 instance=ExtResource("1_4kfnp")]
+position = Vector2(421, 245)
+item_type = "toy"
+
+[node name="Sprite2D" parent="." index="0" unique_id=1205747531]
+scale = Vector2(0.3435, 0.3445)
+texture = ExtResource("2_032ar")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=225361356]
+position = Vector2(0, 1)
+rotation = 3.4771628
+shape = SubResource("CapsuleShape2D_4kfnp")

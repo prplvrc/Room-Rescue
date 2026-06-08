@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://idoa4dcgv18j"]
+
+[ext_resource type="PackedScene" uid="uid://h8d0yjdoq7dk" path="res://pickable_item.tscn" id="1_y0hms"]
+[ext_resource type="Texture2D" uid="uid://bxee0xt04anm2" path="res://room-rescue-assets/art/pickable_item2.png" id="2_fijbg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y0hms"]
+size = Vector2(72.79118, 65.44272)
+
+[node name="Book" unique_id=296217648 instance=ExtResource("1_y0hms")]
+position = Vector2(185, 164)
+scale = Vector2(0.5, 0.5)
+item_type = "book"
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="." index="0" unique_id=1205747531]
+position = Vector2(-1, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_fijbg")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=225361356]
+position = Vector2(-1.9509621, 1.1830134)
+rotation = 1.3089969
+shape = SubResource("RectangleShape2D_y0hms")
